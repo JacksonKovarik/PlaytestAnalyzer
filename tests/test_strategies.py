@@ -34,3 +34,12 @@ def test_hybrid_adds_relevant_raw_events(csv_set, csv_store):
 def test_semantic_index_ranks_matching_events_first(csv_store):
     hits = SemanticIndex(csv_store.events).search("retreat ambushed", k=3, source="human")
     assert hits and hits[0][1].action in ("retreat", "explore_north")
+
+
+def test_hybrid_caps_rows_per_action(csv_set, csv_store):
+    ctx = get_strategy("hybrid", k_per_source=12, max_per_action=3).build(
+        playtest_set=csv_set, store=csv_store, query=QUERY)
+    agent_rows = [ln for ln in ctx.text.splitlines() if ln.startswith("- [agent]")]
+    actions = [ln.split("action=")[1].split()[0] for ln in agent_rows]
+    assert max(actions.count(a) for a in set(actions)) <= 3
+    assert len(set(actions)) >= 4

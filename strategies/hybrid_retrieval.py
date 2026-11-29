@@ -2,7 +2,8 @@
 HybridRetrievalStrategy — SQL aggregates plus top-k retrieved raw events.
 
 The aggregates give the LLM the deterministic picture; TF-IDF retrieval adds
-the raw rows most related to the analysis brief (the controlled-mode target
+the raw rows most related to the analysis brief, at most ``max_per_action``
+rows per action so the slots cover different behaviours (the controlled-mode target
 problem or the free-range priority hint and game parameters), so findings can
 still cite concrete events.
 """
@@ -19,14 +20,18 @@ class HybridRetrievalStrategy(QueryStrategy):
     name = "hybrid"
     description = "SQL aggregates + top-k TF-IDF retrieved events per source."
 
-    def __init__(self, k_per_source: int = 12):
+    def __init__(self, k_per_source: int = 12, max_per_action: int | None = 3):
+        # max_per_action was added after the first evaluation run showed 11 of
+        # 12 retrieved agent rows were identical buy_wood turns (see
+        # docs/architecture/CHANGES.md, change C9).
         self.k = k_per_source
+        self.max_per_action = max_per_action
 
     def build(self, *, playtest_set, store, query) -> ContextBundle:
         index = SemanticIndex(store.events)
         lines, notes = [], []
         for src in store.sources():
-            hits = index.search(query, k=self.k, source=src)
+            hits = index.search(query, k=self.k, source=src, max_per_action=self.max_per_action)
             notes.append(f"{src}: {len(hits)} events retrieved")
             lines.append(f"### Retrieved {src} events (most relevant to the brief first)")
             lines.extend(f"- {ev.to_text()}" for _, ev in hits)

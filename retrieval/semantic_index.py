@@ -45,7 +45,13 @@ class SemanticIndex:
         norm = math.sqrt(sum(w * w for w in vec.values())) or 1.0
         return {t: w / norm for t, w in vec.items()}
 
-    def search(self, query: str, k: int = 10, source: str | None = None) -> list[tuple[float, PlaytestEvent]]:
+    def search(self, query: str, k: int = 10, source: str | None = None,
+               max_per_action: int | None = None) -> list[tuple[float, PlaytestEvent]]:
+        """
+        Top-k events by cosine similarity.  ``max_per_action`` caps how many
+        hits may share one action, so k slots are not spent on near-identical
+        rows (e.g. eleven copies of the same buy_wood turn).
+        """
         q = self._weigh(Counter(tokenize(query)))
         scored = []
         for vec, ev in zip(self.vectors, self.events):
@@ -55,4 +61,13 @@ class SemanticIndex:
             if score > 0:
                 scored.append((score, ev))
         scored.sort(key=lambda x: (-x[0], x[1].session_id, x[1].seq))
-        return scored[:k]
+        if not max_per_action:
+            return scored[:k]
+        picked, per_action = [], {}
+        for score, ev in scored:
+            if per_action.get(ev.action, 0) < max_per_action:
+                picked.append((score, ev))
+                per_action[ev.action] = per_action.get(ev.action, 0) + 1
+                if len(picked) == k:
+                    break
+        return picked

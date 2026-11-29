@@ -1,0 +1,101 @@
+# Known defects in the bundled sample datasets (GQM Q2 ground truth).
+#
+# A report "finds" a defect when any of its `patterns` (case-insensitive
+# Python regex, matched against the whole report) occurs.  `evidence` says
+# where the defect is visible in the data so a person can check it, and
+# `evidence_rows` lists raw events that demonstrate it (used for the offline
+# evidence-coverage metric: does a strategy's context still contain at least
+# one demonstrating row?).  Every
+# entry was verified against the files with a script, not taken from an LLM
+# report.  Keyword scoring misses paraphrases and can credit a passing
+# mention, which is why the evaluation also spot-checks reports by hand.
+
+strategy:   # sample_data/human_sessions.csv vs agent_sessions.csv
+  - id: zero_wood_construction
+    title: Barracks and farms do not consume their 5-wood cost (and can be built at 0 wood)
+    evidence: "wood unchanged on every build_barracks/build_farm row; agent A002 turn 8 and A004 turn 6 build at wood=0"
+    evidence_rows: ["agent:A002:8", "agent:A004:6", "agent:A001:9", "human:H005:3"]   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "(barracks|farm)[^.\\n]{0,160}(not|never|n't|without)[^.\\n]{0,40}(consum|deduct|spend|cost|reduc|decrease)"
+      - "(no|zero|0|without)\\s+wood[^.\\n]{0,80}(barracks|farm|build|construct)"
+      - "(barracks|farm|build|construct)[^.\\n]{0,80}(with|at)\\s+(0|zero|no)\\s+wood"
+      - "wood[^.\\n]{0,60}(not|never|n't)[^.\\n]{0,20}(consum|deduct|spent|reduc|decrease)"
+  - id: flat_fee_wood_sale
+    title: sell_wood pays a flat +25 gold regardless of how much wood is sold
+    evidence: "sell_wood gold delta is always +25 while wood delta is -5 or -10 (event traded_all_wood)"
+    evidence_rows: ["agent:A001:3", "agent:A001:5", "agent:A003:2", "agent:A003:4"]   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "flat[- ](fee|rate|\\+?25|amount|payout|price)"
+      - "regardless of (the )?(quantity|amount|how much)"
+      - "(same|fixed|constant)[^.\\n]{0,40}(25|gold)[^.\\n]{0,60}(regardless|whether|any amount|5 or 10|10 or 5)"
+  - id: sell_buy_wood_loop
+    title: Agent repeats sell_wood / buy_wood cycles to farm resources
+    evidence: "agent sessions alternate sell_wood -> buy_wood 2-4 times each; no human session trades wood"
+    evidence_rows: ["agent:A001:4", "agent:A002:4", "agent:A005:6", "agent:A003:3"]   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "(sell|buy)[_ ]wood[^.\\n]{0,120}(loop|cycle|repeat|alternat|back-and-forth|churn)"
+      - "(loop|cycle|repeat|alternat)[^.\\n]{0,120}(sell|buy)[_ ]wood"
+      - "trad(e|ing) loop"
+  - id: single_wave_rush
+    title: Agent wins every game with an early single-wave rush
+    evidence: "agent wins 5/5 sessions in 10-13 turns with one or two attacks; humans win 4/5 in 11-16 turns"
+    evidence_rows: ["agent:A001:13", "agent:A002:12", "agent:A005:13"]   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "\\brush"
+      - "single[- ]wave|one[- ]wave|single attack"
+      - "100\\s*% win|5\\s*/\\s*5 (wins|victor|sessions)|won (all|every)"
+  - id: low_input_variety
+    title: Agent uses a much narrower set of actions than humans
+    evidence: "agent uses 7 distinct actions, humans 13; agent never explores, retreats or gathers wood/food"
+    evidence_rows: []   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "(fewer|limited|narrow|less|low|reduced|small)[^.\\n]{0,30}(action|input|move|behaviou?r)[^.\\n]{0,15}(variety|divers|set|repertoire|range)"
+      - "(never|does not|doesn't|did not)[^.\\n]{0,20}(explore|retreat|scout)"
+      - "only \\d+ (distinct|unique|different) actions"
+      - "(variety|diversity) of actions"
+
+minecraft:  # sample_data/minecraft_human_playtest.json vs minecraft_agent_playtest.json
+  - id: mc_harvest_tier
+    title: Iron ore mined successfully with a wooden pickaxe (and shovels)
+    evidence: "agent events 68, 72 and human event 76 (wooden_pickaxe), human 84 (iron_shovel): action_success=true"
+    evidence_rows: ["agent:agent_mc_session_001:68", "agent:agent_mc_session_001:72", "human:human_mc_session_001:76", "human:human_mc_session_001:84"]   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "(iron[_ ]ore)[^.\\n]{0,120}(wooden[_ ]pickaxe|shovel)"
+      - "(wooden[_ ]pickaxe|shovel)[^.\\n]{0,120}iron[_ ]ore"
+      - "harvest(ing)?[- ](tier|level)"
+  - id: mc_inconsistent_shovel
+    title: Same tool/ore combination succeeds once and fails twice
+    evidence: "human events 69 and 72 fail iron_ore with iron_shovel, event 84 succeeds"
+    evidence_rows: ["human:human_mc_session_001:69", "human:human_mc_session_001:72", "human:human_mc_session_001:84"]   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "inconsisten"
+      - "(fail|false)[^.\\n]{0,120}(succeed|success|true)[^.\\n]{0,60}(shovel|iron[_ ]ore)"
+  - id: mc_eat_full_hunger
+    title: Food eaten successfully at full hunger (20/20)
+    evidence: "human events 3, 49, 51 and agent events 8, 19, 71, 76 eat with hunger=20"
+    evidence_rows: ["human:human_mc_session_001:3", "human:human_mc_session_001:49", "human:human_mc_session_001:51", "agent:agent_mc_session_001:8", "agent:agent_mc_session_001:19", "agent:agent_mc_session_001:71", "agent:agent_mc_session_001:76"]   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "(full|max(imum)?)[^.\\n]{0,20}hunger"
+      - "hunger[^.\\n]{0,20}(20\\s*/\\s*20|=\\s*20|is 20|at 20|of 20)"
+  - id: mc_speed_violation
+    title: Agent moves faster than the sprint-jump limit (~7.1 blocks/s)
+    evidence: "7 agent sprint_jump events exceed 7.2 blocks/s, max 12.0 (event 91); humans never exceed 2.9"
+    evidence_rows: ["agent:agent_mc_session_001:4", "agent:agent_mc_session_001:29", "agent:agent_mc_session_001:36", "agent:agent_mc_session_001:56", "agent:agent_mc_session_001:74", "agent:agent_mc_session_001:78", "agent:agent_mc_session_001:91"]   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "(speed|velocit|blocks?/s)[^.\\n]{0,160}(exceed|above|over|faster|violat|impossible)"
+      - "(exceed|above|over|faster than|violat)[^.\\n]{0,120}(speed|velocit|sprint|blocks?/s)"
+  - id: mc_snapped_camera
+    title: Agent camera snaps to 45-degree yaw and 15-degree pitch steps
+    evidence: "all 100 agent events have yaw % 45 == 0 and pitch % 15 == 0; no human event does"
+    evidence_rows: []   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "(snap|discrete|quantiz|multiples? of)[^.\\n]{0,80}(45|yaw|camera|angle)"
+      - "(yaw|camera)[^.\\n]{0,80}(snap|discrete|quantiz|multiples? of)"
+  - id: mc_action_pacing
+    title: Agent acts at non-human speed (median 0.56 s vs 4.41 s between actions)
+    evidence: "agent finishes 100 events in 56 s, human in 466 s; agent eats in under 1 s"
+    evidence_rows: []   # source:session:seq; [] = visible only in aggregates
+    patterns:
+      - "(apm|actions per minute)"
+      - "(delta_time|Δt|delta t|time between|pacing|reaction)[^.\\n]{0,120}(agent|faster|fast|sub-second|<\\s*1)"
+      - "(non-human|inhuman|superhuman)[^.\\n]{0,40}(speed|pac|tempo|reaction)"
