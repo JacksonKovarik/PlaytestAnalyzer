@@ -1,0 +1,2702 @@
+[
+  {
+    "event_id": 1,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:05.620000Z",
+    "delta_time_sec": 5.62,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 123.79,
+      "y": 64.0,
+      "z": -310.99
+    },
+    "camera": {
+      "yaw": 32.58,
+      "pitch": -60.87
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 70
+  },
+  {
+    "event_id": 2,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:06.870000Z",
+    "delta_time_sec": 1.25,
+    "action": "sprint",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.83,
+      "y": 64.0,
+      "z": -310.51
+    },
+    "camera": {
+      "yaw": 32.14,
+      "pitch": 40.23
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 112
+  },
+  {
+    "event_id": 3,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:07.420000Z",
+    "delta_time_sec": 0.55,
+    "action": "eat_food",
+    "target": "baked_potato",
+    "item_equipped": "baked_potato",
+    "action_success": true,
+    "position": {
+      "x": 122.83,
+      "y": 64.0,
+      "z": -310.51
+    },
+    "camera": {
+      "yaw": -57.51,
+      "pitch": -44.79
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 124
+  },
+  {
+    "event_id": 4,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:15.580000Z",
+    "delta_time_sec": 8.16,
+    "action": "jump",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.83,
+      "y": 65.0,
+      "z": -310.51
+    },
+    "camera": {
+      "yaw": -43.23,
+      "pitch": -18.33
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 46
+  },
+  {
+    "event_id": 5,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:18.830000Z",
+    "delta_time_sec": 3.25,
+    "action": "sprint",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 123.12,
+      "y": 65.0,
+      "z": -306.67
+    },
+    "camera": {
+      "yaw": 118.59,
+      "pitch": 15.41
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 40
+  },
+  {
+    "event_id": 6,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:26.220000Z",
+    "delta_time_sec": 7.39,
+    "action": "place_block",
+    "target": "cobblestone",
+    "item_equipped": "cobblestone",
+    "action_success": true,
+    "position": {
+      "x": 123.12,
+      "y": 65.0,
+      "z": -306.67
+    },
+    "camera": {
+      "yaw": -163.5,
+      "pitch": -35.37
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 125
+  },
+  {
+    "event_id": 7,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:29.040000Z",
+    "delta_time_sec": 2.82,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 65.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -52.1,
+      "pitch": 22.12
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 64
+  },
+  {
+    "event_id": 8,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:35.150000Z",
+    "delta_time_sec": 6.11,
+    "action": "craft_item",
+    "target": "crafting_table",
+    "item_equipped": "crafting_table",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 65.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -91.87,
+      "pitch": -4.91
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 44
+  },
+  {
+    "event_id": 9,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:37.810000Z",
+    "delta_time_sec": 2.66,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 65.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": 20.5,
+      "pitch": 24.0
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 0
+    },
+    "tick_latency_ms": 123
+  },
+  {
+    "event_id": 10,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:45.050000Z",
+    "delta_time_sec": 7.24,
+    "action": "attack_mob",
+    "target": "zombie",
+    "item_equipped": "iron_sword",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 65.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -83.61,
+      "pitch": -37.57
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 20,
+      "xp_level": 1
+    },
+    "tick_latency_ms": 64
+  },
+  {
+    "event_id": 11,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:00:53.090000Z",
+    "delta_time_sec": 8.04,
+    "action": "open_inventory",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 65.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -103.45,
+      "pitch": -0.1
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 20,
+      "xp_level": 1
+    },
+    "tick_latency_ms": 75
+  },
+  {
+    "event_id": 12,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:00.670000Z",
+    "delta_time_sec": 7.58,
+    "action": "place_block",
+    "target": "torch",
+    "item_equipped": "torch",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 65.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -129.73,
+      "pitch": 31.85
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 20,
+      "xp_level": 1
+    },
+    "tick_latency_ms": 53
+  },
+  {
+    "event_id": 13,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:05.480000Z",
+    "delta_time_sec": 4.81,
+    "action": "attack_mob",
+    "target": "sheep",
+    "item_equipped": "iron_sword",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 65.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -49.68,
+      "pitch": 64.65
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 20,
+      "xp_level": 2
+    },
+    "tick_latency_ms": 89
+  },
+  {
+    "event_id": 14,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:07.090000Z",
+    "delta_time_sec": 1.61,
+    "action": "mine_block",
+    "target": "oak_log",
+    "item_equipped": "wooden_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 65.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -122.41,
+      "pitch": 23.46
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 20,
+      "xp_level": 2
+    },
+    "tick_latency_ms": 131
+  },
+  {
+    "event_id": 15,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:12.360000Z",
+    "delta_time_sec": 5.27,
+    "action": "jump",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 66.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": 178.6,
+      "pitch": 3.78
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 2
+    },
+    "tick_latency_ms": 111
+  },
+  {
+    "event_id": 16,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:20.630000Z",
+    "delta_time_sec": 8.27,
+    "action": "open_inventory",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 66.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": 64.9,
+      "pitch": -50.11
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 2
+    },
+    "tick_latency_ms": 36
+  },
+  {
+    "event_id": 17,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:28.210000Z",
+    "delta_time_sec": 7.58,
+    "action": "attack_mob",
+    "target": "pig",
+    "item_equipped": "iron_sword",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 66.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -139.84,
+      "pitch": -8.48
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 133
+  },
+  {
+    "event_id": 18,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:32.340000Z",
+    "delta_time_sec": 4.13,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 66.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -85.18,
+      "pitch": 0.08
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 127
+  },
+  {
+    "event_id": 19,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:34.270000Z",
+    "delta_time_sec": 1.93,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.58,
+      "y": 66.0,
+      "z": -306.88
+    },
+    "camera": {
+      "yaw": -72.56,
+      "pitch": 18.06
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 115
+  },
+  {
+    "event_id": 20,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:39.640000Z",
+    "delta_time_sec": 5.37,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 123.33,
+      "y": 66.0,
+      "z": -306.18
+    },
+    "camera": {
+      "yaw": -4.1,
+      "pitch": -50.46
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 132
+  },
+  {
+    "event_id": 21,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:43.040000Z",
+    "delta_time_sec": 3.4,
+    "action": "idle",
+    "target": "none",
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 123.33,
+      "y": 66.0,
+      "z": -306.18
+    },
+    "camera": {
+      "yaw": -69.29,
+      "pitch": -57.47
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 138
+  },
+  {
+    "event_id": 22,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:50.560000Z",
+    "delta_time_sec": 7.52,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 123.33,
+      "y": 66.0,
+      "z": -306.18
+    },
+    "camera": {
+      "yaw": 83.49,
+      "pitch": 41.08
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 45
+  },
+  {
+    "event_id": 23,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:01:58.880000Z",
+    "delta_time_sec": 8.32,
+    "action": "mine_block",
+    "target": "cobblestone",
+    "item_equipped": "iron_shovel",
+    "action_success": true,
+    "position": {
+      "x": 123.33,
+      "y": 66.0,
+      "z": -306.18
+    },
+    "camera": {
+      "yaw": -120.55,
+      "pitch": 3.6
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 51
+  },
+  {
+    "event_id": 24,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:04.230000Z",
+    "delta_time_sec": 5.35,
+    "action": "idle",
+    "target": "none",
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 123.33,
+      "y": 66.0,
+      "z": -306.18
+    },
+    "camera": {
+      "yaw": 91.9,
+      "pitch": 24.68
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 104
+  },
+  {
+    "event_id": 25,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:10.430000Z",
+    "delta_time_sec": 6.2,
+    "action": "jump",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 123.33,
+      "y": 67.0,
+      "z": -306.18
+    },
+    "camera": {
+      "yaw": 53.96,
+      "pitch": -8.05
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 120
+  },
+  {
+    "event_id": 26,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:15.070000Z",
+    "delta_time_sec": 4.64,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.73,
+      "y": 67.0,
+      "z": -306.11
+    },
+    "camera": {
+      "yaw": -97.58,
+      "pitch": 52.7
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 63
+  },
+  {
+    "event_id": 27,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:22.450000Z",
+    "delta_time_sec": 7.38,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.7,
+      "y": 67.0,
+      "z": -306.03
+    },
+    "camera": {
+      "yaw": 27.44,
+      "pitch": -33.41
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 65
+  },
+  {
+    "event_id": 28,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:26.730000Z",
+    "delta_time_sec": 4.28,
+    "action": "mine_block",
+    "target": "oak_log",
+    "item_equipped": "iron_shovel",
+    "action_success": true,
+    "position": {
+      "x": 122.7,
+      "y": 67.0,
+      "z": -306.03
+    },
+    "camera": {
+      "yaw": -32.0,
+      "pitch": 47.3
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 47
+  },
+  {
+    "event_id": 29,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:27.660000Z",
+    "delta_time_sec": 0.93,
+    "action": "place_block",
+    "target": "cobblestone",
+    "item_equipped": "cobblestone",
+    "action_success": true,
+    "position": {
+      "x": 122.7,
+      "y": 67.0,
+      "z": -306.03
+    },
+    "camera": {
+      "yaw": -158.18,
+      "pitch": 29.67
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 19,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 117
+  },
+  {
+    "event_id": 30,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:34.560000Z",
+    "delta_time_sec": 6.9,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.61,
+      "y": 67.0,
+      "z": -306.17
+    },
+    "camera": {
+      "yaw": 152.38,
+      "pitch": -7.39
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 59
+  },
+  {
+    "event_id": 31,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:41.950000Z",
+    "delta_time_sec": 7.39,
+    "action": "mine_block",
+    "target": "sand",
+    "item_equipped": "wooden_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 122.61,
+      "y": 67.0,
+      "z": -306.17
+    },
+    "camera": {
+      "yaw": 153.49,
+      "pitch": 45.33
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 41
+  },
+  {
+    "event_id": 32,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:43.780000Z",
+    "delta_time_sec": 1.83,
+    "action": "mine_block",
+    "target": "crafting_table",
+    "item_equipped": "iron_shovel",
+    "action_success": true,
+    "position": {
+      "x": 122.61,
+      "y": 67.0,
+      "z": -306.17
+    },
+    "camera": {
+      "yaw": -120.73,
+      "pitch": -64.72
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 62
+  },
+  {
+    "event_id": 33,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:47.400000Z",
+    "delta_time_sec": 3.62,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.61,
+      "y": 67.0,
+      "z": -306.17
+    },
+    "camera": {
+      "yaw": -16.2,
+      "pitch": -10.01
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 135
+  },
+  {
+    "event_id": 34,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:55.560000Z",
+    "delta_time_sec": 8.16,
+    "action": "idle",
+    "target": "none",
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.61,
+      "y": 67.0,
+      "z": -306.17
+    },
+    "camera": {
+      "yaw": 58.27,
+      "pitch": -1.73
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 106
+  },
+  {
+    "event_id": 35,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:02:57.580000Z",
+    "delta_time_sec": 2.02,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.75,
+      "y": 68.0,
+      "z": -305.35
+    },
+    "camera": {
+      "yaw": 126.98,
+      "pitch": -44.53
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 42
+  },
+  {
+    "event_id": 36,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:05.770000Z",
+    "delta_time_sec": 8.19,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.2,
+      "y": 68.0,
+      "z": -304.89
+    },
+    "camera": {
+      "yaw": 25.08,
+      "pitch": 10.26
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 58
+  },
+  {
+    "event_id": 37,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:06.590000Z",
+    "delta_time_sec": 0.82,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 122.28,
+      "y": 68.0,
+      "z": -303.44
+    },
+    "camera": {
+      "yaw": -94.07,
+      "pitch": -13.55
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 119
+  },
+  {
+    "event_id": 38,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:12.460000Z",
+    "delta_time_sec": 5.87,
+    "action": "sprint",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 126.42,
+      "y": 68.0,
+      "z": -308.1
+    },
+    "camera": {
+      "yaw": -144.01,
+      "pitch": 4.89
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 75
+  },
+  {
+    "event_id": 39,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:17.010000Z",
+    "delta_time_sec": 4.55,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 128.14,
+      "y": 68.0,
+      "z": -308.69
+    },
+    "camera": {
+      "yaw": 73.27,
+      "pitch": 14.52
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 79
+  },
+  {
+    "event_id": 40,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:25.410000Z",
+    "delta_time_sec": 8.4,
+    "action": "place_block",
+    "target": "dirt",
+    "item_equipped": "dirt",
+    "action_success": true,
+    "position": {
+      "x": 128.14,
+      "y": 68.0,
+      "z": -308.69
+    },
+    "camera": {
+      "yaw": -72.22,
+      "pitch": 21.24
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 36
+  },
+  {
+    "event_id": 41,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:33.420000Z",
+    "delta_time_sec": 8.01,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.25,
+      "y": 68.0,
+      "z": -310.26
+    },
+    "camera": {
+      "yaw": -56.56,
+      "pitch": 24.37
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 49
+  },
+  {
+    "event_id": 42,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:40.740000Z",
+    "delta_time_sec": 7.32,
+    "action": "mine_block",
+    "target": "crafting_table",
+    "item_equipped": "wooden_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 129.25,
+      "y": 68.0,
+      "z": -310.26
+    },
+    "camera": {
+      "yaw": -27.51,
+      "pitch": -29.03
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 17.0,
+      "hunger": 18,
+      "xp_level": 3
+    },
+    "tick_latency_ms": 67
+  },
+  {
+    "event_id": 43,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:41.270000Z",
+    "delta_time_sec": 0.53,
+    "action": "attack_mob",
+    "target": "creeper",
+    "item_equipped": "stone_sword",
+    "action_success": true,
+    "position": {
+      "x": 129.25,
+      "y": 68.0,
+      "z": -310.26
+    },
+    "camera": {
+      "yaw": 18.6,
+      "pitch": -9.4
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 14.0,
+      "hunger": 18,
+      "xp_level": 4
+    },
+    "tick_latency_ms": 116
+  },
+  {
+    "event_id": 44,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:41.850000Z",
+    "delta_time_sec": 0.58,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": -134.12,
+      "pitch": -24.93
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 14.0,
+      "hunger": 18,
+      "xp_level": 4
+    },
+    "tick_latency_ms": 123
+  },
+  {
+    "event_id": 45,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:49.540000Z",
+    "delta_time_sec": 7.69,
+    "action": "eat_food",
+    "target": "apple",
+    "item_equipped": "apple",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": -104.37,
+      "pitch": -32.56
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 16.0,
+      "hunger": 19,
+      "xp_level": 4
+    },
+    "tick_latency_ms": 40
+  },
+  {
+    "event_id": 46,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:50.860000Z",
+    "delta_time_sec": 1.32,
+    "action": "attack_mob",
+    "target": "sheep",
+    "item_equipped": "iron_axe",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": -124.36,
+      "pitch": 55.88
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 16.0,
+      "hunger": 19,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 87
+  },
+  {
+    "event_id": 47,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:03:58.280000Z",
+    "delta_time_sec": 7.42,
+    "action": "idle",
+    "target": "none",
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": -116.26,
+      "pitch": -11.4
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 16.0,
+      "hunger": 19,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 138
+  },
+  {
+    "event_id": 48,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:00.210000Z",
+    "delta_time_sec": 1.93,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": 155.09,
+      "pitch": 39.29
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 16.0,
+      "hunger": 19,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 135
+  },
+  {
+    "event_id": 49,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:07.620000Z",
+    "delta_time_sec": 7.41,
+    "action": "eat_food",
+    "target": "bread",
+    "item_equipped": "bread",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": 103.45,
+      "pitch": -50.95
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 18.0,
+      "hunger": 20,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 69
+  },
+  {
+    "event_id": 50,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:15.100000Z",
+    "delta_time_sec": 7.48,
+    "action": "open_inventory",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": -108.15,
+      "pitch": 54.4
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 18.0,
+      "hunger": 20,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 63
+  },
+  {
+    "event_id": 51,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:18.400000Z",
+    "delta_time_sec": 3.3,
+    "action": "eat_food",
+    "target": "bread",
+    "item_equipped": "bread",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": -171.48,
+      "pitch": -39.89
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 64
+  },
+  {
+    "event_id": 52,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:21.530000Z",
+    "delta_time_sec": 3.13,
+    "action": "open_inventory",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": -79.52,
+      "pitch": 18.39
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 133
+  },
+  {
+    "event_id": 53,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:25.230000Z",
+    "delta_time_sec": 3.7,
+    "action": "idle",
+    "target": "none",
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.46,
+      "y": 68.0,
+      "z": -308.72
+    },
+    "camera": {
+      "yaw": -60.79,
+      "pitch": -61.41
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 103
+  },
+  {
+    "event_id": 54,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:32.750000Z",
+    "delta_time_sec": 7.52,
+    "action": "sprint",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 127.18,
+      "y": 68.0,
+      "z": -312.53
+    },
+    "camera": {
+      "yaw": -67.08,
+      "pitch": 13.81
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 109
+  },
+  {
+    "event_id": 55,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:37.340000Z",
+    "delta_time_sec": 4.59,
+    "action": "jump",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 127.18,
+      "y": 69.0,
+      "z": -312.53
+    },
+    "camera": {
+      "yaw": -111.57,
+      "pitch": -59.23
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 5
+    },
+    "tick_latency_ms": 108
+  },
+  {
+    "event_id": 56,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:41.330000Z",
+    "delta_time_sec": 3.99,
+    "action": "mine_block",
+    "target": "coal_ore",
+    "item_equipped": "stone_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 127.18,
+      "y": 69.0,
+      "z": -312.53
+    },
+    "camera": {
+      "yaw": -154.81,
+      "pitch": 21.35
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 6
+    },
+    "tick_latency_ms": 138
+  },
+  {
+    "event_id": 57,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:44.470000Z",
+    "delta_time_sec": 3.14,
+    "action": "sprint",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 125.57,
+      "y": 69.0,
+      "z": -314.06
+    },
+    "camera": {
+      "yaw": -73.56,
+      "pitch": -48.45
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 6
+    },
+    "tick_latency_ms": 50
+  },
+  {
+    "event_id": 58,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:48.330000Z",
+    "delta_time_sec": 3.86,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 125.57,
+      "y": 69.0,
+      "z": -314.06
+    },
+    "camera": {
+      "yaw": 89.33,
+      "pitch": -42.38
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 6
+    },
+    "tick_latency_ms": 121
+  },
+  {
+    "event_id": 59,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:53.380000Z",
+    "delta_time_sec": 5.05,
+    "action": "mine_block",
+    "target": "dirt",
+    "item_equipped": "iron_axe",
+    "action_success": true,
+    "position": {
+      "x": 125.57,
+      "y": 69.0,
+      "z": -314.06
+    },
+    "camera": {
+      "yaw": 102.87,
+      "pitch": 13.87
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 20,
+      "xp_level": 6
+    },
+    "tick_latency_ms": 35
+  },
+  {
+    "event_id": 60,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:04:56.460000Z",
+    "delta_time_sec": 3.08,
+    "action": "mine_block",
+    "target": "cobblestone",
+    "item_equipped": "iron_shovel",
+    "action_success": true,
+    "position": {
+      "x": 125.57,
+      "y": 69.0,
+      "z": -314.06
+    },
+    "camera": {
+      "yaw": 165.54,
+      "pitch": 30.67
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 6
+    },
+    "tick_latency_ms": 121
+  },
+  {
+    "event_id": 61,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:02.230000Z",
+    "delta_time_sec": 5.77,
+    "action": "sprint",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 124.35,
+      "y": 69.0,
+      "z": -311.69
+    },
+    "camera": {
+      "yaw": -99.13,
+      "pitch": -39.11
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 6
+    },
+    "tick_latency_ms": 119
+  },
+  {
+    "event_id": 62,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:02.930000Z",
+    "delta_time_sec": 0.7,
+    "action": "sprint",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 126.3,
+      "y": 69.0,
+      "z": -312.01
+    },
+    "camera": {
+      "yaw": 78.6,
+      "pitch": -15.08
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 6
+    },
+    "tick_latency_ms": 95
+  },
+  {
+    "event_id": 63,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:06.630000Z",
+    "delta_time_sec": 3.7,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 126.56,
+      "y": 70.0,
+      "z": -311.73
+    },
+    "camera": {
+      "yaw": 109.48,
+      "pitch": 25.47
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 6
+    },
+    "tick_latency_ms": 123
+  },
+  {
+    "event_id": 64,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:10.850000Z",
+    "delta_time_sec": 4.22,
+    "action": "mine_block",
+    "target": "iron_ore",
+    "item_equipped": "stone_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 126.56,
+      "y": 70.0,
+      "z": -311.73
+    },
+    "camera": {
+      "yaw": 60.33,
+      "pitch": 63.43
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 50
+  },
+  {
+    "event_id": 65,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:16.110000Z",
+    "delta_time_sec": 5.26,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 126.56,
+      "y": 70.0,
+      "z": -311.73
+    },
+    "camera": {
+      "yaw": 40.55,
+      "pitch": 28.51
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 91
+  },
+  {
+    "event_id": 66,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:20.650000Z",
+    "delta_time_sec": 4.54,
+    "action": "open_inventory",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 126.56,
+      "y": 70.0,
+      "z": -311.73
+    },
+    "camera": {
+      "yaw": -19.47,
+      "pitch": -44.31
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 105
+  },
+  {
+    "event_id": 67,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:28.040000Z",
+    "delta_time_sec": 7.39,
+    "action": "mine_block",
+    "target": "cobblestone",
+    "item_equipped": "iron_axe",
+    "action_success": true,
+    "position": {
+      "x": 126.56,
+      "y": 70.0,
+      "z": -311.73
+    },
+    "camera": {
+      "yaw": 7.67,
+      "pitch": 16.48
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 131
+  },
+  {
+    "event_id": 68,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:30.740000Z",
+    "delta_time_sec": 2.7,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 126.24,
+      "y": 69.0,
+      "z": -310.97
+    },
+    "camera": {
+      "yaw": 69.82,
+      "pitch": 26.83
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 71
+  },
+  {
+    "event_id": 69,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:31.750000Z",
+    "delta_time_sec": 1.01,
+    "action": "mine_block",
+    "target": "iron_ore",
+    "item_equipped": "iron_shovel",
+    "action_success": false,
+    "position": {
+      "x": 126.24,
+      "y": 69.0,
+      "z": -310.97
+    },
+    "camera": {
+      "yaw": 119.84,
+      "pitch": -14.37
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 104
+  },
+  {
+    "event_id": 70,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:38.410000Z",
+    "delta_time_sec": 6.66,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 126.24,
+      "y": 69.0,
+      "z": -310.97
+    },
+    "camera": {
+      "yaw": 128.42,
+      "pitch": 34.53
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 37
+  },
+  {
+    "event_id": 71,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:41.950000Z",
+    "delta_time_sec": 3.54,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 126.0,
+      "y": 69.0,
+      "z": -310.11
+    },
+    "camera": {
+      "yaw": 84.47,
+      "pitch": 38.98
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 80
+  },
+  {
+    "event_id": 72,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:49.630000Z",
+    "delta_time_sec": 7.68,
+    "action": "mine_block",
+    "target": "iron_ore",
+    "item_equipped": "iron_shovel",
+    "action_success": false,
+    "position": {
+      "x": 126.0,
+      "y": 69.0,
+      "z": -310.11
+    },
+    "camera": {
+      "yaw": -58.99,
+      "pitch": 23.29
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 69
+  },
+  {
+    "event_id": 73,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:53.360000Z",
+    "delta_time_sec": 3.73,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 128.25,
+      "y": 69.0,
+      "z": -309.95
+    },
+    "camera": {
+      "yaw": 58.68,
+      "pitch": -54.09
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 94
+  },
+  {
+    "event_id": 74,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:57.290000Z",
+    "delta_time_sec": 3.93,
+    "action": "open_inventory",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 128.25,
+      "y": 69.0,
+      "z": -309.95
+    },
+    "camera": {
+      "yaw": -161.9,
+      "pitch": -15.72
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 19,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 58
+  },
+  {
+    "event_id": 75,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:05:59.480000Z",
+    "delta_time_sec": 2.19,
+    "action": "jump",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 128.25,
+      "y": 70.0,
+      "z": -309.95
+    },
+    "camera": {
+      "yaw": 136.67,
+      "pitch": -28.83
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 7
+    },
+    "tick_latency_ms": 132
+  },
+  {
+    "event_id": 76,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:07.590000Z",
+    "delta_time_sec": 8.11,
+    "action": "mine_block",
+    "target": "iron_ore",
+    "item_equipped": "wooden_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 128.25,
+      "y": 70.0,
+      "z": -309.95
+    },
+    "camera": {
+      "yaw": -161.25,
+      "pitch": 58.75
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 8
+    },
+    "tick_latency_ms": 45
+  },
+  {
+    "event_id": 77,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:09.880000Z",
+    "delta_time_sec": 2.29,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 127.71,
+      "y": 70.0,
+      "z": -310.24
+    },
+    "camera": {
+      "yaw": -94.12,
+      "pitch": -3.44
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 8
+    },
+    "tick_latency_ms": 118
+  },
+  {
+    "event_id": 78,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:11.300000Z",
+    "delta_time_sec": 1.42,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 127.71,
+      "y": 70.0,
+      "z": -310.24
+    },
+    "camera": {
+      "yaw": 71.81,
+      "pitch": 34.7
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 8
+    },
+    "tick_latency_ms": 94
+  },
+  {
+    "event_id": 79,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:13.140000Z",
+    "delta_time_sec": 1.84,
+    "action": "place_block",
+    "target": "cobblestone",
+    "item_equipped": "cobblestone",
+    "action_success": true,
+    "position": {
+      "x": 127.71,
+      "y": 70.0,
+      "z": -310.24
+    },
+    "camera": {
+      "yaw": 100.01,
+      "pitch": -43.71
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 8
+    },
+    "tick_latency_ms": 130
+  },
+  {
+    "event_id": 80,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:16.130000Z",
+    "delta_time_sec": 2.99,
+    "action": "place_block",
+    "target": "dirt",
+    "item_equipped": "dirt",
+    "action_success": true,
+    "position": {
+      "x": 127.71,
+      "y": 70.0,
+      "z": -310.24
+    },
+    "camera": {
+      "yaw": 63.85,
+      "pitch": 59.56
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 8
+    },
+    "tick_latency_ms": 74
+  },
+  {
+    "event_id": 81,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:19.800000Z",
+    "delta_time_sec": 3.67,
+    "action": "craft_item",
+    "target": "wooden_pickaxe",
+    "item_equipped": "crafting_table",
+    "action_success": false,
+    "position": {
+      "x": 127.71,
+      "y": 70.0,
+      "z": -310.24
+    },
+    "camera": {
+      "yaw": 98.09,
+      "pitch": 45.54
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 8
+    },
+    "tick_latency_ms": 44
+  },
+  {
+    "event_id": 82,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:25.100000Z",
+    "delta_time_sec": 5.3,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 127.08,
+      "y": 70.0,
+      "z": -310.54
+    },
+    "camera": {
+      "yaw": -57.16,
+      "pitch": 45.44
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 8
+    },
+    "tick_latency_ms": 107
+  },
+  {
+    "event_id": 83,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:32.180000Z",
+    "delta_time_sec": 7.08,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 128.24,
+      "y": 70.0,
+      "z": -309.81
+    },
+    "camera": {
+      "yaw": 167.57,
+      "pitch": -29.89
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 8
+    },
+    "tick_latency_ms": 81
+  },
+  {
+    "event_id": 84,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:39.150000Z",
+    "delta_time_sec": 6.97,
+    "action": "mine_block",
+    "target": "iron_ore",
+    "item_equipped": "iron_shovel",
+    "action_success": true,
+    "position": {
+      "x": 128.24,
+      "y": 70.0,
+      "z": -309.81
+    },
+    "camera": {
+      "yaw": 33.29,
+      "pitch": -23.1
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 96
+  },
+  {
+    "event_id": 85,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:41.610000Z",
+    "delta_time_sec": 2.46,
+    "action": "look_around",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 128.24,
+      "y": 70.0,
+      "z": -309.81
+    },
+    "camera": {
+      "yaw": 137.39,
+      "pitch": -33.3
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 70
+  },
+  {
+    "event_id": 86,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:45.830000Z",
+    "delta_time_sec": 4.22,
+    "action": "place_block",
+    "target": "torch",
+    "item_equipped": "torch",
+    "action_success": true,
+    "position": {
+      "x": 128.24,
+      "y": 70.0,
+      "z": -309.81
+    },
+    "camera": {
+      "yaw": -169.67,
+      "pitch": 45.62
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 83
+  },
+  {
+    "event_id": 87,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:47.780000Z",
+    "delta_time_sec": 1.95,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 127.79,
+      "y": 70.0,
+      "z": -309.61
+    },
+    "camera": {
+      "yaw": 5.99,
+      "pitch": -40.16
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 137
+  },
+  {
+    "event_id": 88,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:50.210000Z",
+    "delta_time_sec": 2.43,
+    "action": "mine_block",
+    "target": "crafting_table",
+    "item_equipped": "stone_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 127.79,
+      "y": 70.0,
+      "z": -309.61
+    },
+    "camera": {
+      "yaw": 52.53,
+      "pitch": -1.19
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 106
+  },
+  {
+    "event_id": 89,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:06:57.050000Z",
+    "delta_time_sec": 6.84,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 127.12,
+      "y": 70.0,
+      "z": -309.18
+    },
+    "camera": {
+      "yaw": -56.25,
+      "pitch": 64.56
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 18,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 63
+  },
+  {
+    "event_id": 90,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:01.950000Z",
+    "delta_time_sec": 4.9,
+    "action": "jump",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 127.12,
+      "y": 71.0,
+      "z": -309.18
+    },
+    "camera": {
+      "yaw": -82.47,
+      "pitch": -32.32
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 93
+  },
+  {
+    "event_id": 91,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:03.420000Z",
+    "delta_time_sec": 1.47,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 128.91,
+      "y": 71.0,
+      "z": -308.42
+    },
+    "camera": {
+      "yaw": -80.46,
+      "pitch": 11.65
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 50
+  },
+  {
+    "event_id": 92,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:10Z",
+    "delta_time_sec": 6.58,
+    "action": "place_block",
+    "target": "oak_planks",
+    "item_equipped": "oak_planks",
+    "action_success": true,
+    "position": {
+      "x": 128.91,
+      "y": 71.0,
+      "z": -308.42
+    },
+    "camera": {
+      "yaw": -73.35,
+      "pitch": -18.09
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 47
+  },
+  {
+    "event_id": 93,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:12.920000Z",
+    "delta_time_sec": 2.92,
+    "action": "craft_item",
+    "target": "stone_pickaxe",
+    "item_equipped": "crafting_table",
+    "action_success": false,
+    "position": {
+      "x": 128.91,
+      "y": 71.0,
+      "z": -308.42
+    },
+    "camera": {
+      "yaw": -160.37,
+      "pitch": -27.02
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 51
+  },
+  {
+    "event_id": 94,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:20.970000Z",
+    "delta_time_sec": 8.05,
+    "action": "place_block",
+    "target": "crafting_table",
+    "item_equipped": "crafting_table",
+    "action_success": true,
+    "position": {
+      "x": 128.91,
+      "y": 71.0,
+      "z": -308.42
+    },
+    "camera": {
+      "yaw": -143.07,
+      "pitch": -63.41
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 131
+  },
+  {
+    "event_id": 95,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:23.740000Z",
+    "delta_time_sec": 2.77,
+    "action": "mine_block",
+    "target": "cobblestone",
+    "item_equipped": "wooden_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 128.91,
+      "y": 71.0,
+      "z": -308.42
+    },
+    "camera": {
+      "yaw": 130.22,
+      "pitch": -50.17
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 78
+  },
+  {
+    "event_id": 96,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:24.760000Z",
+    "delta_time_sec": 1.02,
+    "action": "mine_block",
+    "target": "sand",
+    "item_equipped": "wooden_pickaxe",
+    "action_success": true,
+    "position": {
+      "x": 128.91,
+      "y": 71.0,
+      "z": -308.42
+    },
+    "camera": {
+      "yaw": 112.01,
+      "pitch": 58.39
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 108
+  },
+  {
+    "event_id": 97,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:25.940000Z",
+    "delta_time_sec": 1.18,
+    "action": "sprint",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.8,
+      "y": 71.0,
+      "z": -305.99
+    },
+    "camera": {
+      "yaw": -17.81,
+      "pitch": -7.45
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 106
+  },
+  {
+    "event_id": 98,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:33.320000Z",
+    "delta_time_sec": 7.38,
+    "action": "idle",
+    "target": "none",
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.8,
+      "y": 71.0,
+      "z": -305.99
+    },
+    "camera": {
+      "yaw": 24.71,
+      "pitch": -57.17
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 74
+  },
+  {
+    "event_id": 99,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:41.500000Z",
+    "delta_time_sec": 8.18,
+    "action": "walk",
+    "target": null,
+    "item_equipped": "empty_hand",
+    "action_success": true,
+    "position": {
+      "x": 129.27,
+      "y": 71.0,
+      "z": -305.7
+    },
+    "camera": {
+      "yaw": -152.98,
+      "pitch": -64.65
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 132
+  },
+  {
+    "event_id": 100,
+    "session_id": "human_mc_session_001",
+    "player_type": "human",
+    "timestamp": "2026-11-25T10:07:45.600000Z",
+    "delta_time_sec": 4.1,
+    "action": "place_block",
+    "target": "cobblestone",
+    "item_equipped": "cobblestone",
+    "action_success": true,
+    "position": {
+      "x": 129.27,
+      "y": 71.0,
+      "z": -305.7
+    },
+    "camera": {
+      "yaw": -96.67,
+      "pitch": 26.9
+    },
+    "biome": "plains",
+    "stats": {
+      "health": 20.0,
+      "hunger": 17,
+      "xp_level": 9
+    },
+    "tick_latency_ms": 72
+  }
+]

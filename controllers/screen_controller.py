@@ -31,7 +31,9 @@ _DEFAULTS: dict = {
     "goal_data":      None,   # dict matching PlaytestGoal constructor kwargs
     "bounds_data":    None,   # dict matching UserBounds constructor kwargs
     "effort_level":   "medium",  # 'low' | 'medium' | 'high'
-    "results":        None,   # dict: { report, metadata }
+    "strategy":       "hybrid",  # QueryStrategy name: 'full' | 'sql' | 'hybrid'
+    "provider":       None,      # LLMProvider name; None = auto (key set -> real, else fake)
+    "results":        None,   # dict: { report, metadata, metrics }
     "is_analyzing":   False,
     "analysis_error": None,
 }
@@ -49,7 +51,6 @@ class ScreenController:
 
     def __init__(self):
         self._init_session_state()
-        self._connector = DataConnector()
 
     # ── Public rendering entry point ──────────────────────────────────────────
 
@@ -120,6 +121,8 @@ class ScreenController:
         goal_data: dict | None = None,
         bounds_data: dict | None = None,
         effort_level: str = "medium",
+        strategy: str = "hybrid",
+        provider: str | None = None,
     ):
         """
         Called by ControlledScreen or FreeRangeScreen when the user submits
@@ -131,10 +134,14 @@ class ScreenController:
         goal_data    : dict | None  — required when mode == 'controlled'
         bounds_data  : dict | None  — required when mode == 'freerange'
         effort_level : str          'low' | 'medium' | 'high'
+        strategy     : str          retrieval strategy name
+        provider     : str | None   LLM provider name (None = auto)
         """
         st.session_state.goal_data      = goal_data
         st.session_state.bounds_data    = bounds_data
         st.session_state.effort_level   = effort_level
+        st.session_state.strategy       = strategy
+        st.session_state.provider       = provider
         st.session_state.is_analyzing   = True
         st.session_state.analysis_error = None
 
@@ -142,7 +149,9 @@ class ScreenController:
         mode = st.session_state.analysis_mode
 
         try:
-            result = self._connector.run_analysis(
+            # Built per run so the provider chosen in the UI is used and a
+            # missing API key surfaces as a normal analysis error.
+            result = DataConnector(provider=provider).run_analysis(
                 human_file   = pset["human_file"],
                 agent_file   = pset["agent_file"],
                 game_name    = pset["game_name"],
@@ -151,6 +160,7 @@ class ScreenController:
                 goal_data    = goal_data,
                 bounds_data  = bounds_data,
                 effort_level = effort_level,
+                strategy     = strategy,
             )
             st.session_state.results        = result
             st.session_state.is_analyzing   = False

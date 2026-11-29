@@ -8,6 +8,8 @@ delegates to ScreenController.run_analysis() with goal_data populated.
 
 import streamlit as st
 
+from views.run_options import render_run_options
+
 
 class ControlledScreen:
 
@@ -62,18 +64,7 @@ class ControlledScreen:
 
         st.divider()
 
-        # ── Effort level ───────────────────────────────────────────────────
-        effort_level = st.radio(
-            "Analysis Effort",
-            options=["low", "medium", "high"],
-            index=1,
-            horizontal=True,
-            help=(
-                "Low — brief bullet-point summary, fastest.  "
-                "Medium — balanced report.  "
-                "High — detailed with data citations, slowest."
-            ),
-        )
+        run_options = render_run_options()
 
         # ── Error feedback ─────────────────────────────────────────────────
         if st.session_state.analysis_error:
@@ -99,5 +90,5 @@ class ControlledScreen:
                         "focus_areas":      focus_areas,
                         "context":          context.strip(),
                     },
-                    effort_level=effort_level,
+                    **run_options,
                 )

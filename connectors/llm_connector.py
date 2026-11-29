@@ -1,35 +1,29 @@
 """
-LLMConnector — CONNECTOR
+LLMConnector — CONNECTOR (prompt construction)
 
-Single responsibility: package the two raw dataset strings plus the analysis
-parameters into a well-formed OpenAI Codex API call and return the structured text
-report.
+Single responsibility: turn the analysis parameters plus the dataset context
+chosen by a QueryStrategy into a system prompt and a user message, then send
+them through whichever LLMProvider it was given.
 
-This class knows nothing about Streamlit, session state, or file I/O.
-DataConnector is its only caller.
+Phase 3 change: the provider SDK call moved behind the LLMProvider port
+(connectors/providers/) and the dataset section is supplied by a
+QueryStrategy instead of always being the two raw files.  Controlled and
+free-range remain prompt templates, orthogonal to the retrieval strategy.
 """
 
-import os
+from __future__ import annotations
 
-from openai import OpenAI
-
+from connectors.providers.base import LLMProvider, LLMResponse
 from models.playtest_goal import PlaytestGoal
-from models.user_bounds   import UserBounds
+from models.user_bounds import UserBounds
 
 
 class LLMConnector:
 
-    # Override with OPENAI_MODEL in .env to try a different Codex model.
-    MODEL = os.environ.get("OPENAI_MODEL", "gpt-5-codex")
-
-    # Per-level token budgets, reasoning effort, and one-line prompt directives
-    # injected into the system prompt so the model calibrates its response.
-    # Note: for Codex (reasoning) models, max_tokens covers reasoning tokens
-    # AND visible output, so budgets are larger than for non-reasoning models.
-    _EFFORT_CONFIG = {
+    # Output budgets cover reasoning + visible tokens on reasoning models.
+    EFFORT_CONFIG = {
         "low": {
             "max_tokens": 4096,
-            "reasoning": "low",
             "directive": (
                 "Be concise. Limit each report section to 2–3 bullet points. "
                 "Surface only the most critical findings. Skip minor observations."
@@ -37,7 +31,6 @@ class LLMConnector:
         },
         "medium": {
             "max_tokens": 8192,
-            "reasoning": "medium",
             "directive": (
                 "Provide a balanced report. Each section should be thorough but focused. "
                 "Include the top findings with brief supporting evidence."
@@ -45,7 +38,6 @@ class LLMConnector:
         },
         "high": {
             "max_tokens": 16384,
-            "reasoning": "high",
             "directive": (
                 "Provide a thorough, detailed analysis. Cite specific rows or values "
                 "from the data for every finding. Expand each section fully."
@@ -53,69 +45,42 @@ class LLMConnector:
         },
     }
 
-    def __init__(self):
-        # Reads OPENAI_API_KEY from the environment.
-        self.client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+    def __init__(self, provider: LLMProvider):
+        self.provider = provider
 
     # ── Public API ────────────────────────────────────────────────────────────
 
+    def build_prompts(
+        self, *, context_text: str, metadata: dict, mode: str,
+        goal: PlaytestGoal | None, bounds: UserBounds | None, effort_level: str = "medium",
+    ) -> tuple[str, str]:
+        config = self._config(effort_level)
+        system = self._build_system_prompt(metadata, config["directive"])
+        task = self._build_controlled_task(goal) if mode == "controlled" else self._build_freerange_task(bounds)
+        return system, f"{task}\n\n{context_text}"
+
     def analyze(
-        self,
-        *,
-        human_content: str,
-        agent_content: str,
-        metadata: dict,
-        mode: str,
-        goal: PlaytestGoal | None,
-        bounds: UserBounds | None,
-        effort_level: str = "medium",
-    ) -> str:
-        """
-        Core entry point. Dispatches to the correct prompt-builder based on
-        mode, calls the OpenAI Responses API, and returns the report as a plain string.
-
-        Parameters
-        ----------
-        human_content : str   Raw text of the human playtest file.
-        agent_content : str   Raw text of the agent playtest file.
-        metadata      : dict  PlaytestSet.to_metadata() output.
-        mode          : str   'controlled' or 'freerange'
-        goal          : PlaytestGoal | None  — populated in controlled mode.
-        bounds        : UserBounds | None    — populated in freerange mode.
-        effort_level  : str   'low' | 'medium' | 'high'  (default 'medium')
-
-        Returns
-        -------
-        str  The LLM's analysis report in Markdown format.
-        """
-        config = self._EFFORT_CONFIG.get(effort_level, self._EFFORT_CONFIG["medium"])
-
-        system_prompt = self._build_system_prompt(metadata, config["directive"])
-        user_message  = self._build_user_message(
-            human_content=human_content,
-            agent_content=agent_content,
-            metadata=metadata,
-            mode=mode,
-            goal=goal,
-            bounds=bounds,
+        self, *, context_text: str, metadata: dict, mode: str,
+        goal: PlaytestGoal | None, bounds: UserBounds | None, effort_level: str = "medium",
+    ) -> tuple[LLMResponse, int]:
+        """Returns the provider response and the prompt size in characters."""
+        system, user = self.build_prompts(
+            context_text=context_text, metadata=metadata, mode=mode,
+            goal=goal, bounds=bounds, effort_level=effort_level,
         )
-
-        response = self.client.responses.create(
-            model=self.MODEL,
-            instructions=system_prompt,
-            input=user_message,
-            max_output_tokens=config["max_tokens"],
-            reasoning={"effort": config["reasoning"]},
+        effort = effort_level if effort_level in self.EFFORT_CONFIG else "medium"
+        response = self.provider.complete(
+            system=system, user=user, effort=effort,
+            max_output_tokens=self._config(effort_level)["max_tokens"],
         )
-        return response.output_text
+        return response, len(system) + len(user)
 
-    # ── Private helpers ───────────────────────────────────────────────────────
+    # ── Prompt templates ──────────────────────────────────────────────────────
+
+    def _config(self, effort_level: str) -> dict:
+        return self.EFFORT_CONFIG.get(effort_level, self.EFFORT_CONFIG["medium"])
 
     def _build_system_prompt(self, metadata: dict, effort_directive: str) -> str:
-        """
-        Establishes the LLM's persona, output constraints, and effort directive.
-        The directive is the only thing that varies between effort levels.
-        """
         return (
             f'You are the Comparison Engine for a game playtesting analysis system.\n\n'
             f'Your purpose is to compare two playtesting datasets for '
@@ -123,7 +88,9 @@ class LLMConnector:
             f'and produce an actionable report for a game designer or QA engineer.\n\n'
             f'Dataset A is from HUMAN playtesters.\n'
             f'Dataset B is from an AGENTIC (AI) playtester.\n\n'
-            f'You will receive both datasets in full. Your analysis must:\n'
+            f'You will receive dataset context after the task brief. It is either the full raw '
+            f'files or SQL aggregates plus retrieved raw events, as stated in the context. '
+            f'Your analysis must:\n'
             f'1. Identify behavioural patterns that differ significantly between humans and the agent.\n'
             f'2. Flag any gameplay exploits, loopholes, or unintended strategies the agent discovered.\n'
             f'3. Surface any data anomalies that suggest bugs (impossible values, missing states, etc.).\n'
@@ -131,38 +98,6 @@ class LLMConnector:
             f'5. Remain objective; do not assume agent behaviour is "wrong" just because it differs.\n\n'
             f'EFFORT LEVEL INSTRUCTION: {effort_directive}\n\n'
             f'Format your response as a structured Markdown report.'
-        )
-
-    def _build_user_message(
-        self,
-        *,
-        human_content: str,
-        agent_content: str,
-        metadata: dict,
-        mode: str,
-        goal: PlaytestGoal | None,
-        bounds: UserBounds | None,
-    ) -> str:
-        """Task brief first so the model reads objectives before raw data."""
-        task_section = (
-            self._build_controlled_task(goal)
-            if mode == "controlled"
-            else self._build_freerange_task(bounds)
-        )
-        data_section = self._build_data_section(human_content, agent_content)
-        return f"{task_section}\n\n{data_section}"
-
-    def _build_data_section(self, human_content: str, agent_content: str) -> str:
-        """Inlines both datasets in labelled XML-style fences for clear attribution."""
-        return (
-            "--- DATASET A: HUMAN PLAYTEST DATA ---\n"
-            "<human_dataset>\n"
-            f"{human_content}\n"
-            "</human_dataset>\n\n"
-            "--- DATASET B: AGENTIC PLAYTEST DATA ---\n"
-            "<agent_dataset>\n"
-            f"{agent_content}\n"
-            "</agent_dataset>"
         )
 
     def _build_controlled_task(self, goal: PlaytestGoal) -> str:

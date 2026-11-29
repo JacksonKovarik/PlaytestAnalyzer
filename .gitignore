@@ -28,3 +28,11 @@ build/
 .vscode/
 .idea/
 *.swp
+
+# LLM call-limit ledger (connectors/api_guard.py)
+.api_usage.json
+
+# CLI output and scratch evaluation runs (the recorded run lives in eval/results/final)
+out/
+eval/results/*
+!eval/results/final/
