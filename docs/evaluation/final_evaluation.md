@@ -77,8 +77,8 @@ aggregates are *larger* than the raw file: the fixed cost of the summary tables
 only above a size threshold, which Q5 locates.
 
 **Limitations and threats.** Token counts are a chars/4 estimate, not a
-tokenizer count; real counts typically differ by 10–30% but by the same factor
-for every strategy, so the ratios hold better than the absolute numbers. Output
+tokenizer count; real counts will differ, but by a similar factor for every
+strategy, so the ratios hold better than the absolute numbers. Output
 tokens, which cost 5–8× more per token than input, are not measured and may
 differ by strategy. Prices change; they are read from one file.
 
@@ -160,7 +160,7 @@ failure of its own.
 - SQL aggregates preserve every planted statistical defect in the strategy
   data and lose most field-combination defects in the Minecraft data.
 - Hybrid retrieval keeps demonstrating rows for 50–75% of row-backed defects
-  at 17–19% of the full-context tokens on Minecraft.
+  at 17% of the full-context tokens on Minecraft.
 
 **Not yet supported.**
 - That SQL or hybrid reports reach the same recall as full context.
