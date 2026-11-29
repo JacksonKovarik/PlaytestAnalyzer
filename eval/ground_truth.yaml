@@ -46,7 +46,7 @@ strategy:   # sample_data/human_sessions.csv vs agent_sessions.csv
       - "100\\s*% win|5\\s*/\\s*5 (wins|victor|sessions)|won (all|every)"
   - id: low_input_variety
     title: Agent uses a much narrower set of actions than humans
-    evidence: "agent uses 7 distinct actions, humans 13; agent never explores, retreats or gathers wood/food"
+    evidence: "agent uses 6 distinct actions, humans 13; agent never explores, retreats or gathers wood/food"
     evidence_rows: []   # source:session:seq; [] = visible only in aggregates
     patterns:
       - "(fewer|limited|narrow|less|low|reduced|small)[^.\\n]{0,30}(action|input|move|behaviou?r)[^.\\n]{0,15}(variety|divers|set|repertoire|range)"
