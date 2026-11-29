@@ -1,21 +1,5 @@
 # Final architecture package
 
-This folder is the Phase 3 (final) architecture of PlaytestAnalyzer and how it
-changed from Phase 2. Every diagram has its Mermaid source (`diagrams/*.mmd`)
-next to a rendered `.svg` and `.png` for the report and slides; re-render with
-`npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o diagrams/<name>.svg`.
-
-| File | What it shows |
-|---|---|
-| [CHANGES.md](CHANGES.md) | Every change from Phase 2, the evidence that motivated it, and where it lives in the code |
-| [adr/](adr/) | ADR-002 (revised), ADR-005, ADR-006, ADR-007 |
-| `diagrams/c4_context` | C4 level 1: system context |
-| `diagrams/c4_container` | C4 level 2: containers (UI, CLI, harness, core, SQLite, LLM API) |
-| `diagrams/component_final` | C4 level 3: components of the analysis core, with patterns |
-| `diagrams/component_phase2` | The Phase 2 code as built, for comparison |
-| `diagrams/classes` | Class diagram of the final code |
-| `diagrams/sequence` | One analysis run end to end |
-
 ## 1. System context
 
 ![C4 context](diagrams/c4_context.png)
