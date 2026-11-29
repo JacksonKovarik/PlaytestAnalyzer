@@ -7,6 +7,11 @@ sample_data/test_report.md so it can be reviewed outside the terminal.
 
 Usage:
     python test_run.py [--mode controlled|freerange] [--effort low|medium|high]
+                       [--strategy full|sql|hybrid]
+
+Kept for Phase 2 compatibility; ``python -m playtestanalyzer analyze`` is the
+supported entry point.  With no API key in .env the offline fake provider is
+used.
 """
 
 import sys
@@ -42,7 +47,7 @@ def make_mock_file(path: Path):
     return MockFile(path)
 
 
-def run(mode: str, effort: str):
+def run(mode: str, effort: str, strategy: str = "full"):
     base = Path(__file__).parent / "sample_data"
     human_file = make_mock_file(base / "human_sessions.csv")
     agent_file  = make_mock_file(base / "agent_sessions.csv")
@@ -57,6 +62,7 @@ def run(mode: str, effort: str):
             test_date    = "2026-10-28",
             mode         = "controlled",
             effort_level = effort,
+            strategy     = strategy,
             goal_data    = {
                 "target_problem":   (
                     "Does the agent exploit the wood sell/buy trading loop to accumulate "
@@ -82,6 +88,7 @@ def run(mode: str, effort: str):
             test_date    = "2026-10-28",
             mode         = "freerange",
             effort_level = effort,
+            strategy     = strategy,
             goal_data    = None,
             bounds_data  = {
                 "game_parameters": (
@@ -107,7 +114,7 @@ def run(mode: str, effort: str):
     print("="*70 + "\n")
     print(report)
 
-    out_path = base / f"test_report_{mode}_{effort}.md"
+    out_path = base / f"test_report_{mode}_{effort}_{strategy}.md"
     out_path.write_text(report)
     print(f"\n[Saved to {out_path}]")
 
@@ -116,5 +123,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode",   choices=["controlled", "freerange"], default="freerange")
     parser.add_argument("--effort", choices=["low", "medium", "high"],   default="medium")
+    parser.add_argument("--strategy", choices=["full", "sql", "hybrid"], default="full")
     args = parser.parse_args()
-    run(args.mode, args.effort)
+    run(args.mode, args.effort, args.strategy)

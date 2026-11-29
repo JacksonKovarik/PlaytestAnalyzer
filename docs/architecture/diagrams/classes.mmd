@@ -1,0 +1,108 @@
+classDiagram
+    direction LR
+    class PlaytestSet {
+        +bytes human_bytes
+        +bytes agent_bytes
+        +str game_name
+        +from_paths()
+        +from_filelike()
+        +extract_contents() dict
+        +to_metadata() dict
+    }
+    class PlaytestEvent {
+        +str session_id
+        +str source
+        +int seq
+        +str action
+        +str event
+        +str outcome
+        +dict fields
+        +to_text() str
+    }
+    class DatasetAdapter {
+        <<abstract>>
+        +tuple extensions
+        +can_parse(filename, data) bool
+        +parse(data, source) list~PlaytestEvent~
+    }
+    class CsvSessionAdapter
+    class JsonSessionAdapter
+    class TextLogAdapter
+    DatasetAdapter <|-- CsvSessionAdapter
+    DatasetAdapter <|-- JsonSessionAdapter
+    DatasetAdapter <|-- TextLogAdapter
+    DatasetAdapter ..> PlaytestEvent : creates
+    class EventStore {
+        +add_events(events)
+        +win_rates() list
+        +action_deltas() list
+        +action_transitions() list
+        +impossible_values() list
+    }
+    class SemanticIndex {
+        +search(query, k, source, max_per_action)
+    }
+    class QueryStrategy {
+        <<abstract>>
+        +str name
+        +build(playtest_set, store, query) ContextBundle
+    }
+    class FullContextStrategy
+    class SqlSummaryStrategy
+    class HybridRetrievalStrategy
+    QueryStrategy <|-- FullContextStrategy
+    QueryStrategy <|-- SqlSummaryStrategy
+    QueryStrategy <|-- HybridRetrievalStrategy
+    HybridRetrievalStrategy ..> SemanticIndex
+    SqlSummaryStrategy ..> EventStore
+    HybridRetrievalStrategy ..> EventStore
+    class ContextBundle {
+        +str strategy
+        +str text
+        +chars int
+        +tokens_est int
+    }
+    QueryStrategy ..> ContextBundle : returns
+    class LLMProvider {
+        <<interface>>
+        +str name
+        +complete(system, user, effort, max_output_tokens) LLMResponse
+    }
+    class OpenAIProvider
+    class AnthropicProvider
+    class FakeProvider
+    LLMProvider <|.. OpenAIProvider
+    LLMProvider <|.. AnthropicProvider
+    LLMProvider <|.. FakeProvider
+    OpenAIProvider --> ApiGuard
+    AnthropicProvider --> ApiGuard
+    class LLMResponse {
+        +str text
+        +int input_tokens
+        +int output_tokens
+        +float latency_s
+        +bool truncated
+    }
+    class LLMConnector {
+        +build_prompts() tuple
+        +analyze(context_text, ...) LLMResponse
+    }
+    LLMConnector --> LLMProvider
+    class PlaytestGoal
+    class UserBounds
+    LLMConnector ..> PlaytestGoal
+    LLMConnector ..> UserBounds
+    class DataConnector {
+        +run_analysis(...) dict
+    }
+    class RunMetrics
+    DataConnector --> LLMConnector
+    DataConnector ..> DatasetAdapter
+    DataConnector ..> EventStore
+    DataConnector ..> QueryStrategy
+    DataConnector ..> RunMetrics : records
+    DataConnector ..> PlaytestSet
+    class ScreenController {
+        +run_analysis(goal_data, bounds_data, effort, strategy, provider)
+    }
+    ScreenController ..> DataConnector

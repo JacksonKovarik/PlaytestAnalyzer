@@ -1,0 +1,14 @@
+flowchart LR
+    screens["views/<br/>5 Streamlit screens"]
+    sc["ScreenController<br/><i>Centralized Controller</i>"]
+    dc["DataConnector"]
+    ps["PlaytestSet<br/>(imports Streamlit UploadedFile)"]
+    goal["PlaytestGoal / UserBounds"]
+    llmc["LLMConnector<br/>prompts + if/else on mode<br/>+ direct SDK call<br/>(Anthropic -> Gemini -> OpenAI)"]
+    api["LLM API"]
+    screens --> sc --> dc
+    dc --> ps
+    dc --> goal
+    dc -- "both raw files as text" --> llmc --> api
+    classDef warn fill:#f6e3c6,stroke:#b07020,color:#000
+    class ps,llmc warn

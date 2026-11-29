@@ -1,0 +1,16 @@
+flowchart LR
+    designer["<b>Game designer / QA engineer</b><br/>[Person]<br/>Compares human and AI playtests"]
+    grader["<b>Course grader / developer</b><br/>[Person]<br/>Runs tests, CLI and evaluation offline"]
+    pa["<b>PlaytestAnalyzer</b><br/>[Software system]<br/>Ingests paired human/agent playtest logs,<br/>chooses LLM context, returns a comparison report<br/>with cost and latency metrics"]
+    logs[("<b>Playtest logs</b><br/>[External data]<br/>CSV / JSON / text exports from<br/>human sessions and agent runs")]
+    llm["<b>LLM provider</b><br/>[External system]<br/>OpenAI Responses API or<br/>Anthropic Messages API"]
+    designer -- "uploads logs, picks mode + strategy,<br/>reads report" --> pa
+    grader -- "python -m playtestanalyzer / eval.run_eval / pytest" --> pa
+    logs -- "files" --> pa
+    pa -- "prompt (HTTPS); skipped with the fake provider" --> llm
+    classDef sys fill:#1f5fa8,color:#fff,stroke:#123d6e
+    classDef ext fill:#8a8a8a,color:#fff,stroke:#555
+    classDef person fill:#0b3d6e,color:#fff,stroke:#062440
+    class pa sys
+    class llm,logs ext
+    class designer,grader person

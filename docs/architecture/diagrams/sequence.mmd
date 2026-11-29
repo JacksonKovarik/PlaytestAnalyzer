@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor U as Designer (UI) / CLI
+    participant SC as ScreenController or CLI
+    participant DC as DataConnector
+    participant AD as DatasetAdapter
+    participant ES as EventStore (SQLite)
+    participant QS as QueryStrategy
+    participant LC as LLMConnector
+    participant P as LLMProvider
+    U->>SC: files, mode brief, effort, strategy, provider
+    SC->>DC: run_analysis(...)
+    DC->>DC: PlaytestSet (bytes), PlaytestGoal / UserBounds
+    loop human, agent
+        DC->>AD: adapter_for(name).parse(bytes, source)
+        AD-->>DC: list of PlaytestEvent
+        DC->>ES: add_events()
+    end
+    DC->>QS: build(playtest_set, store, query from brief)
+    QS->>ES: aggregates (sql, hybrid)
+    QS-->>DC: ContextBundle (text, size)
+    DC->>LC: analyze(context, metadata, mode, brief, effort)
+    LC->>P: complete(system, user, effort, max_tokens)
+    P-->>LC: LLMResponse (text, tokens, latency, truncated)
+    LC-->>DC: response
+    DC-->>SC: report + metadata + RunMetrics
+    SC-->>U: Results screen with metrics panel / report.md + run.json

@@ -36,3 +36,4 @@ build/
 out/
 eval/results/*
 !eval/results/final/
+sample_data/test_report_*.md

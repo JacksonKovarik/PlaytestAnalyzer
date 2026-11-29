@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "timestamp": "20261129-175733",
+    "provider": "fake",
+    "model": "fake-deterministic-v1",
+    "effort": "medium",
+    "repeats": 3,
+    "scaling_repeats": 3,
+    "runs": 54,
+    "failed_runs": 0,
+    "git_commit": "2b027d3",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "token_counts": "estimated (chars/4)",
+    "total_est_cost_usd": null
+  },
+  "tests": {
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "summary_line": "43 passed in 0.84s",
+    "wall_s": 1.2,
+    "layer_violations": [],
+    "network_used": false
+  },
+  "extensibility": [
+    {
+      "change": "json-adapter",
+      "tag": "[ext:json-adapter]",
+      "commit": "8dfafbd",
+      "files_added": 2,
+      "files_modified": 0,
+      "lines_added": 100,
+      "existing_classes_modified": 0,
+      "added": [
+        "adapters/json_session_adapter.py",
+        "tests/test_json_adapter.py"
+      ],
+      "modified": [],
+      "classes": [],
+      "stat": "adapters/json_session_adapter.py | 72 ++++++++++++++++++++++++++++++++++++++++\n tests/test_json_adapter.py       | 28 ++++++++++++++++\n 2 files changed, 100 insertions(+)"
+    },
+    {
+      "change": "anthropic-provider",
+      "tag": "[ext:anthropic-provider]",
+      "commit": "2b027d3",
+      "files_added": 2,
+      "files_modified": 0,
+      "lines_added": 75,
+      "existing_classes_modified": 0,
+      "added": [
+        "connectors/providers/anthropic_provider.py",
+        "tests/test_anthropic_provider.py"
+      ],
+      "modified": [],
+      "classes": [],
+      "stat": "connectors/providers/anthropic_provider.py | 63 ++++++++++++++++++++++++++++++\n tests/test_anthropic_provider.py           | 12 ++++++\n 2 files changed, 75 insertions(+)"
+    },
+    {
+      "change": "phase2 provider switch (Gemini -> OpenAI, no port)",
+      "tag": "8f3ca4c",
+      "commit": "8f3ca4c",
+      "files_added": 0,
+      "files_modified": 6,
+      "lines_added": 36,
+      "existing_classes_modified": 1,
+      "added": [],
+      "modified": [
+        ".env.example",
+        "README.md",
+        "SETUP.md",
+        "app.py",
+        "connectors/llm_connector.py",
+        "requirements.txt"
+      ],
+      "classes": [
+        "connectors/llm_connector.py:LLMConnector"
+      ],
+      "stat": ".env.example                |  4 +++-\n README.md                   | 10 +++++-----\n SETUP.md                    |  6 +++---\n app.py                      |  2 +-\n connectors/llm_connector.py | 42 +++++++++++++++++++++++-------------------\n requirements.txt            |  2 +-\n 6 files changed, 36 insertions(+), 30 deletions(-)"
+    }
+  ]
+}
