@@ -8,6 +8,8 @@ delegates to ScreenController.run_analysis() with goal_data populated.
 
 import streamlit as st
 
+from views.run_options import render_run_options
+
 
 class ControlledScreen:
 
@@ -60,6 +62,10 @@ class ControlledScreen:
             height=80,
         )
 
+        st.divider()
+
+        run_options = render_run_options()
+
         # ── Error feedback ─────────────────────────────────────────────────
         if st.session_state.analysis_error:
             st.error(f"Analysis failed: {st.session_state.analysis_error}")
@@ -83,5 +89,6 @@ class ControlledScreen:
                         "success_criteria": success_criteria.strip(),
                         "focus_areas":      focus_areas,
                         "context":          context.strip(),
-                    }
+                    },
+                    **run_options,
                 )

@@ -1,0 +1,19 @@
+flowchart TB
+    user["Game designer / QA engineer"]
+    grader["Grader / developer"]
+    subgraph PA["PlaytestAnalyzer (Python 3.11+)"]
+        ui["<b>Web UI</b><br/>[Streamlit, app.py + views/]<br/>5 screens; strategy/provider pickers;<br/>metrics panel"]
+        cli["<b>CLI</b><br/>[python -m playtestanalyzer]<br/>analyze / compare; writes report.md, run.json"]
+        harness["<b>Evaluation harness</b><br/>[python -m eval.run_eval]<br/>GQM matrix, scoring, charts"]
+        core["<b>Analysis core</b><br/>[Python packages]<br/>controllers, adapters, storage, retrieval,<br/>strategies, connectors, models"]
+        db[("<b>EventStore</b><br/>[SQLite, in memory]<br/>events + event_fields")]
+    end
+    llm["LLM provider API<br/>(OpenAI / Anthropic)"]
+    user --> ui
+    grader --> cli
+    grader --> harness
+    ui -- "DataConnector.run_analysis()" --> core
+    cli -- "DataConnector.run_analysis()" --> core
+    harness -- "DataConnector.run_analysis()" --> core
+    core -- "SQL" --> db
+    core -- "HTTPS via LLMProvider port" --> llm

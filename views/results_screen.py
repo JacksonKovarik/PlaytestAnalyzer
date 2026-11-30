@@ -34,13 +34,36 @@ class ResultsScreen:
         )
         st.divider()
 
+        # ── Metrics panel (RunMetrics) ─────────────────────────────────────
+        m = results.get("metrics")
+        if m:
+            est = " (est.)" if m["tokens_are_estimates"] else ""
+            c1, c2, c3, c4, c5 = st.columns(5)
+            c1.metric("Strategy", m["strategy"])
+            c2.metric(f"Input tokens{est}", f"{m['input_tokens']:,}")
+            c3.metric(f"Output tokens{est}", f"{m['output_tokens']:,}")
+            c4.metric("LLM latency", f"{m['llm_latency_s']:.2f} s")
+            c5.metric("Context size", f"{m['context_chars']:,} chars")
+            st.caption(
+                f"Provider: `{m['provider']}` · model: `{m['model']}` · effort: {m['effort_level']} · "
+                f"pipeline: {m['pipeline_latency_s']:.3f} s · events: {m['human_events']} human / "
+                f"{m['agent_events']} agent"
+            )
+            if m["truncated"]:
+                st.warning("The model hit its output-token cap, so this report is cut off. "
+                           "Re-run with a higher effort level.")
+            if m["provider"] == "fake":
+                st.info("Offline fake provider: the report below is a placeholder. "
+                        "Set OPENAI_API_KEY, ANTHROPIC_API_KEY or GEMINI_API_KEY and pick that provider for real findings.")
+            st.divider()
+
         # ── Report body ────────────────────────────────────────────────────
         st.markdown(report)
 
         st.divider()
 
         # ── Actions ────────────────────────────────────────────────────────
-        col_dl, col_back, col_reset = st.columns(3)
+        col_dl, col_json, col_back, col_reset = st.columns(4)
 
         with col_dl:
             st.download_button(
@@ -50,6 +73,15 @@ class ResultsScreen:
                 mime="text/markdown",
                 use_container_width=True,
             )
+
+        with col_json:
+            if m:
+                import json
+                st.download_button(
+                    label="Download Metrics (.json)",
+                    data=json.dumps({"metadata": metadata, "metrics": m}, indent=2),
+                    file_name="run.json", mime="application/json", use_container_width=True,
+                )
 
         with col_back:
             if st.button("← Adjust Parameters", use_container_width=True):

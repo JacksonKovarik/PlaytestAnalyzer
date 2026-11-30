@@ -1,77 +1,88 @@
 """
 PlaytestSet — MODEL
 
-Encapsulates a paired set of playtesting data: one uploaded file from human
-testers and one from an agentic (AI) tester.  Both arrive as Streamlit
-UploadedFile objects and are held in session state for the lifetime of a
-single analysis run.
+Encapsulates a paired set of playtesting data: one file from human testers and
+one from an agentic (AI) tester.
 
-Deliberately does NO parsing — its only job is clean, validated storage and a
-single extraction method used by DataConnector.
+Phase 3 change: the model now holds plain bytes and a file name instead of a
+Streamlit ``UploadedFile``.  Phase 2 imported Streamlit here, which made the
+model layer depend on the UI framework.  ``from_filelike`` keeps the UI path
+working: anything with ``.read()`` and ``.name`` (an UploadedFile, an open
+file) is converted at the controller boundary.
 """
 
+from __future__ import annotations
+
 from datetime import date
-from streamlit.runtime.uploaded_file_manager import UploadedFile
+from pathlib import Path
 
 
 class PlaytestSet:
     """
     Parameters
     ----------
-    human_file : UploadedFile
-        Streamlit file object for the human playtest dataset.
-    agent_file : UploadedFile
-        Streamlit file object for the agentic playtest dataset.
+    human_bytes, agent_bytes : bytes
+        Raw file contents.
+    human_name, agent_name : str
+        Original file names; the extension selects the dataset adapter.
     game_name : str
-        Name of the game being analysed.
-    test_date : str, optional
-        ISO-8601 date string (YYYY-MM-DD); defaults to today.
+    test_date : str, optional  ISO-8601 date; defaults to today.
     """
 
     def __init__(
         self,
-        human_file: UploadedFile,
-        agent_file: UploadedFile,
+        *,
+        human_bytes: bytes,
+        human_name: str,
+        agent_bytes: bytes,
+        agent_name: str,
         game_name: str,
         test_date: str = "",
     ):
-        if not human_file:
-            raise ValueError("PlaytestSet: human_file is required")
-        if not agent_file:
-            raise ValueError("PlaytestSet: agent_file is required")
+        if not human_bytes:
+            raise ValueError("PlaytestSet: human dataset is empty or missing")
+        if not agent_bytes:
+            raise ValueError("PlaytestSet: agent dataset is empty or missing")
         if not game_name:
             raise ValueError("PlaytestSet: game_name is required")
 
-        self.human_file = human_file
-        self.agent_file = agent_file
-        self.game_name  = game_name
-        self.test_date  = test_date or date.today().isoformat()
+        self.human_bytes = human_bytes
+        self.agent_bytes = agent_bytes
+        self.human_file_name = human_name
+        self.agent_file_name = agent_name
+        self.game_name = game_name
+        self.test_date = test_date or date.today().isoformat()
 
-        # Convenience attributes for display without re-reading the buffer
-        self.human_file_name = human_file.name
-        self.agent_file_name = agent_file.name
+    # ── Constructors ──────────────────────────────────────────────────────────
+
+    @classmethod
+    def from_paths(cls, human: Path | str, agent: Path | str, **kw) -> "PlaytestSet":
+        human, agent = Path(human), Path(agent)
+        return cls(
+            human_bytes=human.read_bytes(), human_name=human.name,
+            agent_bytes=agent.read_bytes(), agent_name=agent.name, **kw,
+        )
+
+    @classmethod
+    def from_filelike(cls, human, agent, **kw) -> "PlaytestSet":
+        """Accepts objects exposing .read() and .name (e.g. Streamlit UploadedFile)."""
+        def _read(f) -> bytes:
+            data = f.read()
+            if hasattr(f, "seek"):
+                f.seek(0)
+            return data
+        return cls(
+            human_bytes=_read(human), human_name=getattr(human, "name", "human.txt"),
+            agent_bytes=_read(agent), agent_name=getattr(agent, "name", "agent.txt"), **kw,
+        )
+
+    # ── Accessors ─────────────────────────────────────────────────────────────
 
     def extract_contents(self) -> dict[str, str]:
-        """
-        Return the raw UTF-8 text content of both files.
-
-        DataConnector calls this once to pull the strings before building the
-        LLM prompt.  Decoding errors fall back to latin-1 so binary-encoded
-        CSVs don't crash the pipeline.
-
-        Returns
-        -------
-        dict with keys 'human_content' and 'agent_content'
-        """
-        human_bytes = self.human_file.read()
-        self.human_file.seek(0)  # rewind so the file can be re-read if needed
-
-        agent_bytes = self.agent_file.read()
-        self.agent_file.seek(0)
-
+        """Raw UTF-8 text of both files (used by the full-context baseline)."""
         return {
-            "human_content": human_bytes.decode("utf-8", errors="replace"),
-            "agent_content": agent_bytes.decode("utf-8", errors="replace"),
+            "human_content": self.human_bytes.decode("utf-8", errors="replace"),
+            "agent_content": self.agent_bytes.decode("utf-8", errors="replace"),
         }
 
     def to_metadata(self) -> dict:

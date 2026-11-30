@@ -1,3 +1,11 @@
-anthropic>=0.32.0
+# Runtime
 streamlit>=1.36.0
 python-dotenv>=1.0.1
+openai>=1.99.0        # OpenAIProvider (only needed with --provider openai)
+anthropic>=0.69.0     # AnthropicProvider (only needed with --provider anthropic)
+google-genai>=1.0.0   # GeminiProvider (only needed with --provider gemini)
+
+# Tests and evaluation harness
+pytest>=8.0
+PyYAML>=6.0
+matplotlib>=3.8       # charts in eval/results (the harness skips charts if missing)

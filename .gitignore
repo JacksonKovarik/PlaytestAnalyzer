@@ -5,6 +5,8 @@ env/
 
 # Environment variables — never commit secrets
 .env
+.env.*
+!.env.example
 
 # Python cache
 __pycache__/
@@ -12,6 +14,18 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
+
+# Test / tool caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local SQLite files (EventStore runs in memory by default)
+*.db
+*.sqlite
+*.sqlite3
 
 # Streamlit cache
 .streamlit/
@@ -23,8 +37,18 @@ build/
 
 # macOS
 .DS_Store
+._*
 
 # IDEs
 .vscode/
 .idea/
 *.swp
+
+# LLM call-limit ledger (connectors/api_guard.py)
+.api_usage.json
+
+# CLI output and scratch evaluation runs (the recorded run lives in eval/results/final)
+out/
+eval/results/*
+!eval/results/final/
+sample_data/test_report_*.md

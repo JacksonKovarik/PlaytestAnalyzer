@@ -1,0 +1,37 @@
+flowchart LR
+    subgraph UI["views/ (Streamlit)"]
+        screens["Upload / Selection /<br/>Controlled / FreeRange /<br/>Results screens"]
+        runopts["run_options<br/>(effort, strategy, provider)"]
+    end
+    sc["ScreenController<br/><i>Centralized Controller</i>"]
+    cli["CLI<br/>playtestanalyzer/__main__"]
+    dc["DataConnector<br/><i>orchestrator</i>"]
+    subgraph ING["Ingestion"]
+        ad["DatasetAdapter<br/><i>Adapter</i><br/>Csv / Json / TextLog"]
+        ev["PlaytestEvent<br/><i>unified schema</i>"]
+    end
+    subgraph STORE["Hybrid storage (ADR-002 rev.)"]
+        es[("EventStore<br/><i>Repository</i>, SQLite")]
+        si["SemanticIndex<br/>TF-IDF"]
+    end
+    subgraph STRAT["Retrieval (ADR-005)"]
+        qs["QueryStrategy<br/><i>Strategy</i><br/>Full / Sql / Hybrid"]
+    end
+    llmc["LLMConnector<br/>prompt templates<br/>(controlled / free-range)"]
+    subgraph PORT["LLM port (ADR-006/007)"]
+        lp["LLMProvider<br/><i>Port</i>"]
+        prov["OpenAI / Anthropic / Fake<br/><i>Adapters</i>"]
+        guard["ApiGuard<br/>cap + cooldown"]
+    end
+    rm["RunMetrics<br/><i>value object</i>"]
+    screens --> runopts
+    screens --> sc
+    sc --> dc
+    cli --> dc
+    dc --> ad --> ev --> es
+    dc --> qs
+    qs --> es
+    qs --> si
+    dc --> llmc --> lp --> prov
+    prov --> guard
+    dc --> rm

@@ -8,6 +8,8 @@ delegates to ScreenController.run_analysis() with bounds_data populated.
 
 import streamlit as st
 
+from views.run_options import render_run_options
+
 
 class FreeRangeScreen:
 
@@ -60,6 +62,10 @@ class FreeRangeScreen:
             help="Anything the analyser should explicitly exclude.",
         )
 
+        st.divider()
+
+        run_options = render_run_options()
+
         # ── Error feedback ─────────────────────────────────────────────────
         if st.session_state.analysis_error:
             st.error(f"Analysis failed: {st.session_state.analysis_error}")
@@ -82,5 +88,6 @@ class FreeRangeScreen:
                         "scope_limit":     scope_limit.strip(),
                         "max_findings":    int(max_findings),
                         "priority_hint":   priority_hint.strip(),
-                    }
+                    },
+                    **run_options,
                 )
