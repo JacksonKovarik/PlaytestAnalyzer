@@ -5,6 +5,8 @@ env/
 
 # Environment variables — never commit secrets
 .env
+.env.*
+!.env.example
 
 # Python cache
 __pycache__/
@@ -12,6 +14,18 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
+
+# Test / tool caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local SQLite files (EventStore runs in memory by default)
+*.db
+*.sqlite
+*.sqlite3
 
 # Streamlit cache
 .streamlit/
@@ -23,6 +37,7 @@ build/
 
 # macOS
 .DS_Store
+._*
 
 # IDEs
 .vscode/
