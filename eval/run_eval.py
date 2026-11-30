@@ -5,6 +5,7 @@ and the slides use.
     python -m eval.run_eval                                # offline (fake provider)
     python -m eval.run_eval --provider openai --repeats 5 --yes
     python -m eval.run_eval --provider anthropic --repeats 5 --yes
+    python -m eval.run_eval --provider gemini --repeats 5 --yes
 
 Run matrix: datasets x {full, sql, hybrid} x {controlled, freerange} x repeats,
 plus a scaling sweep on 5x and 20x synthetic copies of the turn-based CSVs.
@@ -204,7 +205,7 @@ def charts(out: Path, base_summary, scaling, has_recall) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--provider", default="fake", help="fake | openai | anthropic")
+    ap.add_argument("--provider", default="fake", help="fake | openai | anthropic | gemini")
     ap.add_argument("--repeats", type=int, default=None, help="repeats per cell (default 5 real, 3 fake)")
     ap.add_argument("--scaling-repeats", type=int, default=3)
     ap.add_argument("--datasets", nargs="+", default=["strategy", "minecraft"], choices=sorted(PRESETS))

@@ -9,14 +9,14 @@ of aggregates and retrieved rows) affects cost, latency, accuracy and
 extensibility.
 
 Everything below runs **offline with no API key** (a deterministic fake LLM
-provider stands in). Set an OpenAI or Anthropic key to get real reports.
+provider stands in). Set an OpenAI, Anthropic or Gemini key to get real reports.
 
 ## Quick start (about one minute)
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest                                          # 43 offline tests
+python -m pytest                                          # 47 offline tests
 python -m playtestanalyzer analyze --preset strategy --strategy hybrid
 ```
 
@@ -35,13 +35,17 @@ Requires Python 3.10 or newer (developed on 3.11 and 3.13).
 ## Getting real reports
 
 ```bash
-cp .env.example .env      # then set OPENAI_API_KEY or ANTHROPIC_API_KEY
+cp .env.example .env      # then set OPENAI_API_KEY, ANTHROPIC_API_KEY or GEMINI_API_KEY
 python -m playtestanalyzer analyze --preset minecraft --strategy hybrid --provider anthropic
 python -m eval.run_eval --provider openai --repeats 5          # prints a cost estimate, then stops
 python -m eval.run_eval --provider openai --repeats 5 --yes    # runs the ~48-call sweep
+python -m playtestanalyzer analyze --preset strategy --strategy hybrid --provider gemini
+python -m eval.run_eval --provider gemini --repeats 5 --yes
 ```
 
-With a key set, the UI and CLI pick that provider automatically. Paid calls go
+With a key set, the UI and CLI pick that provider automatically (if several keys
+are set, the first alphabetically wins; set `PLAYTEST_PROVIDER` to choose).
+Gemini uses `GEMINI_MODEL` (default `gemini-3.8-flash`) and needs `google-genai`. Paid calls go
 through `ApiGuard`: at most `API_MAX_CALLS_PER_DAY` calls (default 20), a
 cooldown between calls, and an input-size cap (see `.env.example`). The harness
 raises the cap for the sweep only after `--yes`.
@@ -68,7 +72,7 @@ new file in `adapters/`.
 ```bash
 python -m playtestanalyzer analyze --preset {strategy,minecraft} \
     [--mode controlled|freerange] [--strategy full|sql|hybrid] \
-    [--provider fake|openai|anthropic] [--effort low|medium|high] [--out-dir out]
+    [--provider fake|openai|anthropic|gemini] [--effort low|medium|high] [--out-dir out]
 
 python -m playtestanalyzer analyze --human my_humans.csv --agent my_agent.csv \
     --game "My Game" --mode freerange --game-params "Rules of the game ..."
@@ -88,7 +92,7 @@ adapters/                 DatasetAdapter: CSV, JSON, text log (auto-discovered)
 storage/                  EventStore: in-memory SQLite with aggregate queries
 retrieval/                SemanticIndex: TF-IDF top-k search
 strategies/               QueryStrategy: full, sql, hybrid (auto-discovered)
-connectors/               LLMConnector (prompts), ApiGuard, providers/ (OpenAI, Anthropic, Fake)
+connectors/               LLMConnector (prompts), ApiGuard, providers/ (OpenAI, Anthropic, Gemini, Fake)
 tests/                    Offline pytest suite, incl. layer-boundary and Streamlit smoke tests
 eval/                     Harness, ground truth, fixture generator, reference reports, results/final
 sample_data/              Turn-based strategy CSVs and Minecraft JSON logs (human + agent)

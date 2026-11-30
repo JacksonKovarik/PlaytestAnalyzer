@@ -54,7 +54,7 @@ class ResultsScreen:
                            "Re-run with a higher effort level.")
             if m["provider"] == "fake":
                 st.info("Offline fake provider: the report below is a placeholder. "
-                        "Set OPENAI_API_KEY or ANTHROPIC_API_KEY and pick that provider for real findings.")
+                        "Set OPENAI_API_KEY, ANTHROPIC_API_KEY or GEMINI_API_KEY and pick that provider for real findings.")
             st.divider()
 
         # ── Report body ────────────────────────────────────────────────────

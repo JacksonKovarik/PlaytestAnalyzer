@@ -12,7 +12,7 @@ SAMPLE = ROOT / "sample_data"
 @pytest.fixture(autouse=True)
 def _no_real_keys(monkeypatch):
     """Tests never reach a real LLM: strip keys so auto-selection picks 'fake'."""
-    for var in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "PLAYTEST_PROVIDER"):
+    for var in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PLAYTEST_PROVIDER"):
         monkeypatch.delenv(var, raising=False)
 
 
